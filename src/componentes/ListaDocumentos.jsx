@@ -1,8 +1,10 @@
+import { memo } from 'react'
 import FilaDocumento from './FilaDocumento.jsx'
 import './ListaDocumentos.css'
 
 // Tabla en pantallas anchas y tarjetas en móvil. El cambio lo hace el CSS, no hay 2 versiones.
-export default function ListaDocumentos({ documentos, tipos, actualizando, alEliminar }) {
+// Con memo no se vuelve a dibujar mientras la persona escribe en el buscador.
+function ListaDocumentos({ documentos, tipos, actualizando, alEliminar }) {
   return (
     <div className="lista" aria-busy={actualizando}>
       <table className="lista__tabla">
@@ -25,3 +27,5 @@ export default function ListaDocumentos({ documentos, tipos, actualizando, alEli
     </div>
   )
 }
+
+export default memo(ListaDocumentos)
