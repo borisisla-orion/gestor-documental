@@ -1,9 +1,10 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { formatearFecha } from '../utilidades/fechas.js'
 import EtiquetaTipo from './EtiquetaTipo.jsx'
 import Icono from './Icono.jsx'
 
-export default function FilaDocumento({ documento, tipos, alEliminar }) {
+function FilaDocumento({ documento, tipos, alEliminar }) {
   const { id, titulo } = documento
 
   return (
@@ -31,3 +32,5 @@ export default function FilaDocumento({ documento, tipos, alEliminar }) {
     </tr>
   )
 }
+
+export default memo(FilaDocumento)
