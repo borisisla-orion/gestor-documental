@@ -1,0 +1,141 @@
+.lista {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  overflow-x: auto;
+  transition: opacity 0.15s;
+}
+
+.lista[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.lista__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lista__tabla th,
+.lista__tabla td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lista__tabla thead th {
+  border-bottom: 2px solid var(--borde);
+  background: var(--superficie-suave);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.lista__fila + .lista__fila {
+  border-top: 1px solid var(--borde);
+}
+
+.lista__fila:hover {
+  background: var(--superficie-suave);
+}
+
+.lista__titulo {
+  min-width: 14rem;
+  font-weight: 600;
+}
+
+.lista__fecha,
+.lista__referencia {
+  white-space: nowrap;
+}
+
+.lista__referencia {
+  font-variant-numeric: tabular-nums;
+}
+
+.lista__descripcion {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--texto-suave);
+  font-size: 0.925rem;
+  font-weight: 400;
+}
+
+.lista__acciones {
+  white-space: nowrap;
+}
+
+.lista__acciones .boton + .boton {
+  margin-left: 0.35rem;
+}
+
+/* En pantallas angostas cada fila pasa a ser una tarjeta. */
+@media (max-width: 64rem) {
+  .lista {
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .lista__tabla,
+  .lista__tabla tbody,
+  .lista__fila,
+  .lista__tabla th,
+  .lista__tabla td {
+    display: block;
+  }
+
+  .lista__tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .lista__fila {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+  }
+
+  .lista__fila + .lista__fila {
+    margin-top: 0.75rem;
+  }
+
+  .lista__tabla th,
+  .lista__tabla td {
+    padding: 0.2rem 0;
+    min-width: 0;
+  }
+
+  .lista__titulo {
+    padding-bottom: 0.4rem !important;
+  }
+
+  .lista__titulo a {
+    font-size: 1.05rem;
+  }
+
+  .lista__tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta) ': ';
+    font-weight: 600;
+    color: var(--texto);
+  }
+
+  .lista__acciones {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.6rem !important;
+  }
+
+  .lista__acciones .boton {
+    display: inline-flex;
+    flex: 1;
+    margin: 0;
+  }
+
+  .lista__acciones .boton + .boton {
+    margin-left: 0;
+  }
+}

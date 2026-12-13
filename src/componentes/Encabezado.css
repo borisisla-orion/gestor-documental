@@ -1,0 +1,109 @@
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.encabezado__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.6rem;
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-right: auto;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.encabezado__marca:hover {
+  color: var(--texto);
+}
+
+.encabezado__logo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radio);
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+.encabezado__nombre,
+.encabezado__escuela {
+  display: block;
+  line-height: 1.25;
+}
+
+.encabezado__nombre {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.encabezado__escuela {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.encabezado__lista {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.encabezado__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radio);
+  border-bottom: 3px solid transparent;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.encabezado__enlace:hover {
+  background: var(--superficie-suave);
+  color: var(--texto);
+}
+
+.encabezado__enlace.active {
+  border-bottom-color: var(--primario);
+  color: var(--primario);
+}
+
+@media (max-width: 40rem) {
+  .encabezado {
+    position: static;
+  }
+
+  .encabezado__nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .encabezado__lista > li {
+    flex: 1;
+  }
+
+  .encabezado__enlace {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .boton-tema span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

@@ -1,0 +1,31 @@
+.simulador {
+  margin-top: 0.75rem;
+}
+
+.simulador summary {
+  padding-block: 0.4rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.simulador__cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--borde-control);
+  border-radius: var(--radio);
+  color: var(--texto);
+}
+
+.simulador__campo {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.simulador__contador {
+  align-self: center;
+}

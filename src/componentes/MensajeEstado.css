@@ -1,0 +1,60 @@
+.mensaje-estado {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--borde-control);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  text-align: center;
+}
+
+.mensaje-estado--error {
+  border-style: solid;
+  border-color: var(--peligro);
+  background: var(--fondo-error);
+}
+
+.mensaje-estado--error .icono {
+  color: var(--peligro);
+}
+
+.mensaje-estado--vacio .icono {
+  color: var(--texto-suave);
+}
+
+.mensaje-estado__titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.mensaje-estado__detalle {
+  color: var(--texto-suave);
+}
+
+.mensaje-estado--error .mensaje-estado__detalle {
+  color: var(--texto);
+}
+
+.mensaje-estado__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.mensaje-estado__giro {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--borde);
+  border-top-color: var(--primario);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}

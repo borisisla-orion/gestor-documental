@@ -33,3 +33,7 @@ export function suscribir(oyente) {
   oyentes.add(oyente)
   return () => oyentes.delete(oyente)
 }
+
+let restaurador = () => {}
+export const registrarRestaurador = (funcion) => { restaurador = funcion }
+export const restaurarDatos = () => restaurador()
