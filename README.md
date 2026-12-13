@@ -3,7 +3,8 @@
 Evaluación Sumativa Unidad 3 de Desarrollo Frontend (IF200IINF), sección 50, IPSS.
 Estudiante: Boris Andrés Isla Poo. Docente: Rodrigo Matus Pezo. Trabajo individual. Equipo: ISLA_POO.
 
-Repositorio: `PENDIENTE: pegar aquí la URL pública de GitHub antes de subir a EVA`.
+Repositorio: https://github.com/borisisla-orion/gestor-documental
+Aplicación publicada: https://borisisla-orion.github.io/gestor-documental/
 
 ## Índice
 
@@ -516,6 +517,10 @@ Verificación posterior: sobre ese build corrí los 48 casos de `scripts/pruebas
 
 ### 15.2 GitHub Pages
 
+Publiqué la aplicación el 13 de diciembre de 2026 en https://borisisla-orion.github.io/gestor-documental/. El flujo terminó sin errores. Abrí la página publicada y cargó el listado con los 18 documentos de ejemplo, sin errores en la consola. Los 48 casos de interfaz los corrí sobre el build local, no sobre esta dirección.
+
+Pasos que seguí:
+
 1. Subir el repositorio a GitHub.
 2. En Settings, Pages, elegir «GitHub Actions» como fuente.
 3. En la pestaña Actions, ejecutar a mano el flujo «Desplegar en GitHub Pages» (`.github/workflows/desplegar.yml`). El flujo instala, corre las pruebas, compila y publica `dist/`.
@@ -581,7 +586,7 @@ Acciones para la próxima iteración: hacer la revisión con 1 persona en la pri
 - **Campos del documento.** La ficha del cliente no los define. Propuse título, tipo, fecha, referencia, descripción y adjunto opcional.
 - **Sin login ni roles.** La pauta no los pide.
 - **Datos.** Todos los documentos de ejemplo son ficticios. No incluyo nombres, correos ni teléfonos de personas de la escuela.
-- **Despliegue público y repositorio remoto.** No están hechos en esta versión del README. El proceso está en las secciones 14 y 15.
+- **Despliegue público y repositorio remoto.** Hechos el 13 de diciembre de 2026. El repositorio es público y la aplicación está en GitHub Pages (sección 15.2).
 - **Revisión con persona externa.** Pendiente (sección 8.3).
 
 ## 18. Declaración de uso de inteligencia artificial
