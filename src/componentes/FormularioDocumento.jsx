@@ -28,7 +28,9 @@ export default function FormularioDocumento({ inicial, tipos, guardando, errores
 
   const cambiar = (campo, valor) => setValores((previos) => ({ ...previos, [campo]: valor }))
 
-  const revisarCampo = (campo) => {
+  // Si el foco va a un botón, no revalido: quitar el error mueve la página y el clic se pierde.
+  const revisarCampo = (campo, evento) => {
+    if (evento.relatedTarget?.closest('button, a')) return
     const mensaje = validarDocumento(prepararDocumento(valores), idsDeTipos, hoy)[campo]
     setErrores(({ [campo]: _anterior, ...resto }) => (mensaje ? { ...resto, [campo]: mensaje } : resto))
   }
@@ -88,7 +90,7 @@ export default function FormularioDocumento({ inicial, tipos, guardando, errores
       <Campo id={idDeCampo('titulo')} etiqueta={ETIQUETAS.titulo} error={errores.titulo} contador={`${valores.titulo.length}/${LIMITES.titulo.maximo}`} ayuda="Entre 5 y 120 caracteres. Ejemplo: Citación a reunión de apoderados de 5.º básico.">
         {(atributos) => (
           <input {...atributos} type="text" value={valores.titulo} maxLength={LIMITES.titulo.maximo} required autoComplete="off"
-            onChange={(evento) => cambiar('titulo', evento.target.value)} onBlur={() => revisarCampo('titulo')} />
+            onChange={(evento) => cambiar('titulo', evento.target.value)} onBlur={(evento) => revisarCampo('titulo', evento)} />
         )}
       </Campo>
 
@@ -96,7 +98,7 @@ export default function FormularioDocumento({ inicial, tipos, guardando, errores
         <Campo id={idDeCampo('tipoId')} etiqueta={ETIQUETAS.tipoId} error={errores.tipoId}>
           {(atributos) => (
             <select {...atributos} value={valores.tipoId} required
-              onChange={(evento) => cambiar('tipoId', evento.target.value)} onBlur={() => revisarCampo('tipoId')}>
+              onChange={(evento) => cambiar('tipoId', evento.target.value)} onBlur={(evento) => revisarCampo('tipoId', evento)}>
               <option value="">Elige un tipo</option>
               {tipos.map((tipo) => (
                 <option key={tipo.id} value={tipo.id}>{tipo.nombre}</option>
@@ -108,14 +110,14 @@ export default function FormularioDocumento({ inicial, tipos, guardando, errores
         <Campo id={idDeCampo('fecha')} etiqueta={ETIQUETAS.fecha} error={errores.fecha} ayuda="Fecha que aparece en el documento.">
           {(atributos) => (
             <input {...atributos} type="date" value={valores.fecha} min={LIMITES.fechaMinima} max={sumarAnios(hoy, 1)} required
-              onChange={(evento) => cambiar('fecha', evento.target.value)} onBlur={() => revisarCampo('fecha')} />
+              onChange={(evento) => cambiar('fecha', evento.target.value)} onBlur={(evento) => revisarCampo('fecha', evento)} />
           )}
         </Campo>
 
         <Campo id={idDeCampo('referencia')} etiqueta={ETIQUETAS.referencia} error={errores.referencia} ayuda="Mayúsculas, números y guiones. Ejemplo: MEMO-2026-014.">
           {(atributos) => (
             <input {...atributos} type="text" value={valores.referencia} maxLength={LIMITES.referencia.maximo} required autoComplete="off" autoCapitalize="characters" spellCheck={false}
-              onChange={(evento) => cambiar('referencia', evento.target.value.toUpperCase())} onBlur={() => revisarCampo('referencia')} />
+              onChange={(evento) => cambiar('referencia', evento.target.value.toUpperCase())} onBlur={(evento) => revisarCampo('referencia', evento)} />
           )}
         </Campo>
       </div>
@@ -123,7 +125,7 @@ export default function FormularioDocumento({ inicial, tipos, guardando, errores
       <Campo id={idDeCampo('descripcion')} etiqueta={ETIQUETAS.descripcion} error={errores.descripcion} contador={`${valores.descripcion.length}/${LIMITES.descripcion.maximo}`} ayuda="Entre 10 y 500 caracteres. Resume de qué trata el documento.">
         {(atributos) => (
           <textarea {...atributos} rows={4} value={valores.descripcion} maxLength={LIMITES.descripcion.maximo} required
-            onChange={(evento) => cambiar('descripcion', evento.target.value)} onBlur={() => revisarCampo('descripcion')} />
+            onChange={(evento) => cambiar('descripcion', evento.target.value)} onBlur={(evento) => revisarCampo('descripcion', evento)} />
         )}
       </Campo>
 
