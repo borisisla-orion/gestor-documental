@@ -1,5 +1,5 @@
 import { crearAlmacen } from './almacen.js'
-import { contarPeticion, leerModo } from './control.js'
+import { contarPeticion, leerModo, registrarRestaurador } from './control.js'
 import { atender } from './rutas.js'
 
 const JSON_UTF8 = { 'Content-Type': 'application/json; charset=utf-8' }
@@ -51,5 +51,5 @@ export function instalarApiSimulada({ base, latencia = 300, almacenamiento = win
     return new Response(cuerpo === null ? null : JSON.stringify(cuerpo), { status: estado, headers: JSON_UTF8 })
   }
 
-  return { restaurar: almacen.restaurar }
+  registrarRestaurador(almacen.restaurar)
 }

@@ -1,0 +1,44 @@
+.detalle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.detalle__dato--ancho {
+  grid-column: 1 / -1;
+}
+
+.detalle dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.detalle__descripcion {
+  max-width: 44rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.detalle__referencia {
+  font-variant-numeric: tabular-nums;
+}
+
+.detalle__adjunto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .detalle {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
