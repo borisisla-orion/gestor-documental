@@ -35,7 +35,7 @@ export default function PaginaDocumentos() {
   const resumen = useRef(null)
   const { avisar } = useAvisos()
 
-  const tipos = usePeticion((senal) => listarTipos(senal), [])
+  const tipos = usePeticion(() => listarTipos(), [])
   const lista = usePeticion((senal) => listarDocumentos({ q, tipo, orden, pagina, porPagina: POR_PAGINA }, senal), [q, tipo, orden, pagina])
 
   // Los filtros viven en la URL: se conservan al volver atrás y se pueden compartir.

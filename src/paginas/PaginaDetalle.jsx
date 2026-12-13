@@ -18,7 +18,7 @@ export default function PaginaDetalle() {
   const [confirmando, setConfirmando] = useState(false)
   const [eliminando, setEliminando] = useState(false)
 
-  const tipos = usePeticion((senal) => listarTipos(senal), [])
+  const tipos = usePeticion(() => listarTipos(), [])
   const documento = usePeticion((senal) => obtenerDocumento(id, senal), [id])
 
   const eliminar = async () => {

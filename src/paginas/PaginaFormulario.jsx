@@ -19,7 +19,7 @@ export default function PaginaFormulario() {
   const [errorGeneral, setErrorGeneral] = useState('')
 
   const datos = usePeticion(async (senal) => {
-    const [tipos, documento] = await Promise.all([listarTipos(senal), esEdicion ? obtenerDocumento(id, senal) : null])
+    const [tipos, documento] = await Promise.all([listarTipos(), esEdicion ? obtenerDocumento(id, senal) : null])
     return { tipos, documento }
   }, [id])
 

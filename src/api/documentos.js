@@ -29,7 +29,19 @@ export function eliminarDocumento(id) {
   return pedir(`/documentos/${encodeURIComponent(id)}`, { metodo: 'DELETE' })
 }
 
-export async function listarTipos(senal) {
-  const respuesta = await pedir('/tipos-documento', { senal })
-  return (Array.isArray(respuesta) ? respuesta : []).map(normalizarTipo).filter(Boolean)
+// Los tipos cambian muy poco: los pido 1 vez por visita y comparto la respuesta entre pantallas.
+let tiposEnCache = null
+
+export function listarTipos() {
+  tiposEnCache ??= pedir('/tipos-documento')
+    .then((respuesta) => (Array.isArray(respuesta) ? respuesta : []).map(normalizarTipo).filter(Boolean))
+    .catch((error) => {
+      tiposEnCache = null
+      throw error
+    })
+  return tiposEnCache
+}
+
+export function olvidarTipos() {
+  tiposEnCache = null
 }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ErrorApi, pedir } from './cliente.js'
-import { listarDocumentos, obtenerDocumento } from './documentos.js'
+import { listarDocumentos, listarTipos, obtenerDocumento, olvidarTipos } from './documentos.js'
 
 const responderJson = (estado, cuerpo) => new Response(cuerpo === null ? null : JSON.stringify(cuerpo), { status: estado })
 const simularFetch = (respuesta) => {
@@ -77,5 +77,23 @@ describe('servicio de documentos', () => {
     simularFetch(responderJson(200, { sinId: true }))
     const error = await obtenerDocumento(5).catch((e) => e)
     expect(error.codigo).toBe('respuesta_invalida')
+  })
+
+  it('pide los tipos 1 sola vez y reutiliza la respuesta', async () => {
+    olvidarTipos()
+    const espia = simularFetch(responderJson(200, [{ id: 'memo', nombre: 'Memo' }]))
+    const [primera, segunda] = await Promise.all([listarTipos(), listarTipos()])
+    await listarTipos()
+    expect(espia).toHaveBeenCalledTimes(1)
+    expect(segunda).toBe(primera)
+  })
+
+  it('vuelve a pedir los tipos si la petición anterior falló', async () => {
+    olvidarTipos()
+    simularFetch(new TypeError('Failed to fetch'))
+    await listarTipos().catch(() => null)
+    const espia = simularFetch(responderJson(200, [{ id: 'memo', nombre: 'Memo' }]))
+    expect(await listarTipos()).toHaveLength(1)
+    expect(espia).toHaveBeenCalledTimes(1)
   })
 })
