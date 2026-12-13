@@ -1,4 +1,4 @@
-import semilla from './semilla.json'
+import semilla from './semilla.json' with { type: 'json' }
 
 const CLAVE = 'gestor-documental:datos:v1'
 const copiar = (valor) => JSON.parse(JSON.stringify(valor))
