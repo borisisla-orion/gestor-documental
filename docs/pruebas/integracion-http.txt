@@ -1,0 +1,14 @@
+Prueba de integración por red. 13 de diciembre de 2026.
+Front: build con VITE_API_SIMULADA=false y VITE_API_URL=http://localhost:4199/api, servido en http://localhost:4184.
+API: node scripts/api-local.mjs. Registro del servidor:
+API local en http://localhost:4199/api (origen permitido: http://localhost:4184)
+GET /api/tipos-documento -> 200
+GET /api/documentos?orden=fecha_desc&pagina=1&porPagina=8 -> 200
+POST /api/documentos -> 201
+GET /api/documentos/19 -> 200
+GET /api/documentos/19 -> 200
+PUT /api/documentos/19 -> 200
+GET /api/documentos/19 -> 200
+DELETE /api/documentos/19 -> 204
+GET /api/documentos?orden=fecha_desc&pagina=1&porPagina=8 -> 200
+GET /api/documentos?porPagina=1 -> 200
