@@ -52,6 +52,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* El encabezado fijo no debe tapar el elemento que recibe el foco. */
+  scroll-padding-top: 5.5rem;
 }
 
 body {

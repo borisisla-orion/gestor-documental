@@ -1,0 +1,40 @@
+
+Modo día
+CUMPLE 15.01:1 (mín. 4.5:1)  Texto sobre fondo  #18212b / #f4f6f8
+CUMPLE 16.26:1 (mín. 4.5:1)  Texto sobre superficie  #18212b / #ffffff
+CUMPLE  7.27:1 (mín. 4.5:1)  Texto secundario sobre superficie  #4b5866 / #ffffff
+CUMPLE  6.71:1 (mín. 4.5:1)  Texto secundario sobre fondo  #4b5866 / #f4f6f8
+CUMPLE  6.24:1 (mín. 4.5:1)  Texto secundario sobre fila resaltada  #4b5866 / #eaeef2
+CUMPLE  8.39:1 (mín. 4.5:1)  Enlace sobre superficie  #1d4e89 / #ffffff
+CUMPLE  7.19:1 (mín. 4.5:1)  Enlace sobre fila resaltada  #1d4e89 / #eaeef2
+CUMPLE  8.39:1 (mín. 4.5:1)  Botón primario  #ffffff / #1d4e89
+CUMPLE  6.54:1 (mín. 4.5:1)  Botón de peligro  #ffffff / #b3261e
+CUMPLE  6.54:1 (mín. 4.5:1)  Texto de error sobre superficie  #b3261e / #ffffff
+CUMPLE 13.87:1 (mín. 4.5:1)  Texto sobre aviso de error  #18212b / #fbe9e7
+CUMPLE  5.58:1 (mín. 4.5:1)  Botón Eliminar al pasar el cursor  #b3261e / #fbe9e7
+CUMPLE 14.13:1 (mín. 4.5:1)  Texto sobre aviso de éxito  #18212b / #e3f3e8
+CUMPLE  4.56:1 (mín. 3:1)  Borde de controles sobre superficie  #6b7785 / #ffffff
+CUMPLE  4.78:1 (mín. 3:1)  Indicador de foco sobre fondo  #c2410c / #f4f6f8
+CUMPLE  5.18:1 (mín. 3:1)  Indicador de foco sobre superficie  #c2410c / #ffffff
+CUMPLE  5.67:1 (mín. 3:1)  Icono de éxito sobre su aviso  #1e6b3a / #e3f3e8
+
+Modo noche
+CUMPLE 15.57:1 (mín. 4.5:1)  Texto sobre fondo  #e8edf2 / #10151b
+CUMPLE 13.77:1 (mín. 4.5:1)  Texto sobre superficie  #e8edf2 / #1a212a
+CUMPLE  8.52:1 (mín. 4.5:1)  Texto secundario sobre superficie  #b3bdc8 / #1a212a
+CUMPLE  9.63:1 (mín. 4.5:1)  Texto secundario sobre fondo  #b3bdc8 / #10151b
+CUMPLE  7.32:1 (mín. 4.5:1)  Texto secundario sobre fila resaltada  #b3bdc8 / #242d38
+CUMPLE  8.84:1 (mín. 4.5:1)  Enlace sobre superficie  #9cc2f5 / #1a212a
+CUMPLE  7.59:1 (mín. 4.5:1)  Enlace sobre fila resaltada  #9cc2f5 / #242d38
+CUMPLE  9.55:1 (mín. 4.5:1)  Botón primario  #0c1a2b / #9cc2f5
+CUMPLE  8.51:1 (mín. 4.5:1)  Botón de peligro  #3a0d0a / #f4a39c
+CUMPLE  8.16:1 (mín. 4.5:1)  Texto de error sobre superficie  #f4a39c / #1a212a
+CUMPLE 12.36:1 (mín. 4.5:1)  Texto sobre aviso de error  #e8edf2 / #40201d
+CUMPLE  7.33:1 (mín. 4.5:1)  Botón Eliminar al pasar el cursor  #f4a39c / #40201d
+CUMPLE 11.35:1 (mín. 4.5:1)  Texto sobre aviso de éxito  #e8edf2 / #173524
+CUMPLE  5.10:1 (mín. 3:1)  Borde de controles sobre superficie  #8492a0 / #1a212a
+CUMPLE 12.72:1 (mín. 3:1)  Indicador de foco sobre fondo  #ffd166 / #10151b
+CUMPLE 11.25:1 (mín. 3:1)  Indicador de foco sobre superficie  #ffd166 / #1a212a
+CUMPLE  7.85:1 (mín. 3:1)  Icono de éxito sobre su aviso  #8fd6a6 / #173524
+
+Todos los pares cumplen.

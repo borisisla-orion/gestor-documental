@@ -1,0 +1,56 @@
+== Listado, búsqueda y filtros
+P01 | Carga inicial | resumen=18 documentos; filas=8; paginacion=Página 1 de 3; peticiones="2"
+P02 | Filtro por tipo Oficio | resumen=3 documentos con estos filtros; url=http://localhost:4183/#/?tipo=oficio; tipos_en_filas="Oficio"
+P03 | Búsqueda «kermes» sin tilde | valor=kermes; resumen=1 documento con estos filtros; titulo=Acuerdos del centro de apoderados sobre la kermés
+P04 | Búsqueda sin resultados | resumen=Sin resultados; mensaje=Ningún documento coincide con la búsqueda
+P05 | Limpiar filtros desde el mensaje vacío | resumen=18 documentos; valor_buscador=[]
+P06 | Orden por título A-Z | primera=Acta de coordinación comunal de matrícula 2027; url=http://localhost:4183/#/?orden=titulo_asc
+P07 | Paginación: Siguiente | paginacion=Página 2 de 3; url=http://localhost:4183/#/?pagina=2; filas=8
+P08 | Última página | paginacion=Página 3 de 3; filas=2; siguiente_deshabilitado=true
+== Detalle
+P09 | Detalle desde el listado | h1=Permiso administrativo de 2 días para auxiliar; foco="H1"; pestana=Permiso administrativo de 2 días para auxiliar · Gestor Documental; datos=7
+== Crear, validar, editar y eliminar
+P10 | Enviar formulario vacío | resumen=Revisa 5 campos antes de guardar; errores=5; foco="formulario__resumen"; invalidos=5
+P11 | Título con etiquetas HTML | error=No uses los símbolos < y >.
+P12 | Título de 4 caracteres | error=Escribe al menos 5 caracteres. Llevas 4.
+P13 | Adjuntar un .exe | error=Adjunta un archivo PDF, DOCX, ODT, JPG o PNG.
+P14 | Adjuntar un PDF de 6 MB | error=El archivo pesa más de 5 MB. Elige uno más liviano.
+P15 | Adjuntar un PDF vacío | error=El archivo está vacío. Elige otro.
+P16 | Adjuntar un PDF válido | adjunto=acta-prueba.pdf (20 KB) Quitar archivo; error_presente=false
+P17 | Referencia repetida (respuesta 409) | valor_referencia=OF-2026-014; error=Ya existe un documento con esta referencia. Usa otra.; titulo_conservado=Compra de materiales de aseo
+P18 | Crear documento válido | aviso=Registré «Compra de materiales de aseo».; url=http://localhost:4183/#/documentos/19; h1=Compra de materiales de aseo; adjunto=acta-prueba.pdf (20 KB)
+P19 | Persistencia tras recargar | resumen=19 documentos; primera=Compra de materiales de aseo
+P20 | Formulario de edición precargado | titulo=Compra de materiales de aseo; tipo=memo; fecha=2026-12-10
+P21 | Guardar cambios | aviso=Guardé los cambios de «Compra de materiales de aseo de diciembre».; h1=Compra de materiales de aseo de diciembre
+P22 | Abrir confirmación con el teclado | abierto=true; foco="Cancelar"; titulo=¿Eliminar este documento?
+P23 | Cancelar con Escape | abierto=false; foco_vuelve_a="Eliminar: Compra de materiales de aseo de diciembre"; resumen=19 documentos
+P24 | Confirmar eliminación | aviso=Eliminé «Compra de materiales de aseo de diciembre».; resumen=18 documentos; foco="resumen"
+== Errores de la API
+P25 | API responde 500 | titulo=No pude cargar los documentos; detalle=El servidor tuvo un problema. Intenta de nuevo en unos minutos.; rol="alert"
+P26 | Reintentar con la API normal | resumen=3 documentos con estos filtros
+P27 | Guardar sin conexión | alerta=No pude conectar con el servidor. Revisa la conexión e intenta de nuevo. Tus datos siguen en el formulario.; titulo_conservado=Documento sin conexión; url=http://localhost:4183/#/documentos/nuevo
+P28 | Red lenta: estado de carga | estado=Cargando documentos…; rol="status"
+P29 | Documento que no existe (404) | h1=Documento no encontrado; mensaje=Este documento no existe o fue eliminado
+P30 | Ruta que no existe | h1=Página no encontrada; pestana=Página no encontrada · Gestor Documental
+== Seguridad
+P31 | API entrega HTML malicioso en un título | titulo_como_texto=<img src=x onerror="window.__xss=1">; imagenes_creadas=0; xss="undefined"
+P32 | Detalle del mismo documento | descripcion=<script>window.__xss=2</script><b>negrita</b>; xss="undefined"; campo_extra_visible=false
+P33 | CSP bloquea un script en línea | ejecutado="undefined"
+P34 | CSP bloquea una conexión a otro origen | resultado="bloqueada"
+P35 | Datos locales dañados | resumen=18 documentos
+== Accesibilidad
+P36 | Orden del tabulador (13 pasos) |  > Saltar al contenido > Gestor DocumentalEscuela Bás > Documentos > Nuevo documento > Modo noche > Nuevo documento > Buscar > Tipo de documento > Ordenar por > Permiso administrativo de 2  > Ver: Permiso administrativo  > Editar: Permiso administrati > Eliminar: Permiso administra
+P37 | Enlace «Saltar al contenido» | foco="contenido"
+P38 | Foco visible | elemento="Buscar"; contorno="3px solid"
+P39 | Estructura semántica | header=1 nav=2 main=1 footer=1 h1=1 lang="es-CL"
+P40 | Controles sin nombre accesible | listado=0
+P41 | Activar modo noche | tema="oscuro"; presionado="true"; fondo="rgb(16, 21, 27)"
+P42 | El modo noche se conserva al recargar | tema="oscuro"
+P43 | Controles sin nombre accesible (formulario) | formulario=0; obligatorios=5; con_ayuda=5
+== Diseño adaptable
+P44-movil | Ancho 390 px: ancho del documento por pantalla | listado=390 detalle=390 formulario=390; alto_minimo_de_controles_en_listado=40px; presentacion_de_filas=1 columnas en el formulario
+P44-tableta | Ancho 768 px: ancho del documento por pantalla | listado=768 detalle=768 formulario=768; alto_minimo_de_controles_en_listado=40px; presentacion_de_filas=1 columnas en el formulario
+P44-escritorio | Ancho 1280 px: ancho del documento por pantalla | listado=1280 detalle=1280 formulario=1280; alto_minimo_de_controles_en_listado=40px; presentacion_de_filas=3 columnas en el formulario
+P44-reflujo | Ancho 320 px: ancho del documento por pantalla | listado=320 detalle=320 formulario=320; alto_minimo_de_controles_en_listado=40px; presentacion_de_filas=1 columnas en el formulario
+P45 | Móvil: la tabla pasa a tarjetas | display_de_fila="block"; encabezado_de_tabla_visible=false
+== Consola

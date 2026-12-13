@@ -33,6 +33,7 @@ export default function PaginaDocumentos() {
   const [porEliminar, setPorEliminar] = useState(null)
   const [eliminando, setEliminando] = useState(false)
   const resumen = useRef(null)
+  const enfocarResumen = useRef(false)
   const { avisar } = useAvisos()
 
   const tipos = usePeticion(() => listarTipos(), [])
@@ -74,7 +75,7 @@ export default function PaginaDocumentos() {
       const quedaVacia = lista.datos?.documentos.length === 1 && pagina > 1
       if (quedaVacia) cambiarParametro('pagina', String(pagina - 1))
       else lista.recargar()
-      resumen.current?.focus()
+      enfocarResumen.current = true
     } catch (error) {
       avisar(error.message, 'error')
     } finally {
@@ -82,6 +83,15 @@ export default function PaginaDocumentos() {
       setPorEliminar(null)
     }
   }
+
+  // Al cerrar, el diálogo devuelve el foco al botón Eliminar, que ya no existe.
+  // Por eso llevo el foco al resumen después del cierre.
+  useEffect(() => {
+    if (!porEliminar && enfocarResumen.current) {
+      enfocarResumen.current = false
+      resumen.current?.focus()
+    }
+  }, [porEliminar])
 
   const documentos = lista.datos?.documentos ?? []
   const total = lista.datos?.total ?? 0

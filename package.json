@@ -11,7 +11,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "contraste": "node scripts/contraste.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
