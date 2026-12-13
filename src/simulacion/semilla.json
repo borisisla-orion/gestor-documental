@@ -1,0 +1,30 @@
+{
+  "tipos": [
+    { "id": "memo", "nombre": "Memo", "descripcion": "Comunicación interna breve del equipo directivo." },
+    { "id": "oficio", "nombre": "Oficio", "descripcion": "Comunicación formal hacia otra institución." },
+    { "id": "citacion-apoderados", "nombre": "Citación de apoderados", "descripcion": "Convocatoria a apoderados de un curso o nivel." },
+    { "id": "acuerdo-apoderados", "nombre": "Acuerdo de apoderados", "descripcion": "Acta de acuerdos tomados en reunión de apoderados." },
+    { "id": "reunion-comunal", "nombre": "Reunión comunal", "descripcion": "Documento de reuniones con la red comunal." },
+    { "id": "permiso-administrativo", "nombre": "Permiso administrativo", "descripcion": "Solicitud o resolución de permiso del personal." }
+  ],
+  "documentos": [
+    { "id": 1, "titulo": "Calendario de evaluaciones del segundo semestre", "tipoId": "memo", "fecha": "2026-08-03", "referencia": "MEMO-2026-021", "descripcion": "Informa a los docentes las fechas de evaluaciones parciales y de cierre del semestre.", "adjunto": null },
+    { "id": 2, "titulo": "Solicitud de reparación de techumbre del patio", "tipoId": "oficio", "fecha": "2026-08-10", "referencia": "OF-2026-014", "descripcion": "Oficio dirigido al sostenedor para pedir la reparación de la techumbre antes del invierno.", "adjunto": { "nombre": "of-2026-014.pdf", "tipo": "application/pdf", "tamano": 184320 } },
+    { "id": 3, "titulo": "Citación a reunión de apoderados de 5.º básico", "tipoId": "citacion-apoderados", "fecha": "2026-08-18", "referencia": "CIT-2026-032", "descripcion": "Convoca a los apoderados del curso para revisar el avance académico y la convivencia.", "adjunto": null },
+    { "id": 4, "titulo": "Acuerdos de la reunión de apoderados de 8.º básico", "tipoId": "acuerdo-apoderados", "fecha": "2026-08-25", "referencia": "ACU-2026-009", "descripcion": "Registra los acuerdos sobre la actividad de fin de año y las cuotas del curso.", "adjunto": null },
+    { "id": 5, "titulo": "Acta de la reunión de directores de la comuna", "tipoId": "reunion-comunal", "fecha": "2026-09-02", "referencia": "RC-2026-006", "descripcion": "Resume los temas tratados en la reunión mensual de directores de escuelas municipales.", "adjunto": { "nombre": "acta-rc-2026-006.pdf", "tipo": "application/pdf", "tamano": 256000 } },
+    { "id": 6, "titulo": "Permiso administrativo de 1 día para asistente de aula", "tipoId": "permiso-administrativo", "fecha": "2026-09-07", "referencia": "PER-2026-041", "descripcion": "Solicitud de permiso con goce de remuneraciones por trámite personal. Estado: aprobado.", "adjunto": null },
+    { "id": 7, "titulo": "Turnos de patio para el mes de septiembre", "tipoId": "memo", "fecha": "2026-09-01", "referencia": "MEMO-2026-024", "descripcion": "Distribuye los turnos de acompañamiento en recreos entre docentes y asistentes.", "adjunto": null },
+    { "id": 8, "titulo": "Invitación al acto de Fiestas Patrias", "tipoId": "oficio", "fecha": "2026-09-08", "referencia": "OF-2026-017", "descripcion": "Oficio de invitación a las autoridades comunales al acto del 16 de septiembre.", "adjunto": null },
+    { "id": 9, "titulo": "Citación a apoderados por entrega de informes", "tipoId": "citacion-apoderados", "fecha": "2026-09-21", "referencia": "CIT-2026-036", "descripcion": "Convoca a todos los cursos a la entrega de informes parciales de notas.", "adjunto": null },
+    { "id": 10, "titulo": "Acuerdos del centro de apoderados sobre la kermés", "tipoId": "acuerdo-apoderados", "fecha": "2026-09-28", "referencia": "ACU-2026-011", "descripcion": "Define fecha, puestos por curso y uso de los fondos reunidos en la kermés.", "adjunto": null },
+    { "id": 11, "titulo": "Minuta de la mesa comunal de convivencia escolar", "tipoId": "reunion-comunal", "fecha": "2026-10-06", "referencia": "RC-2026-008", "descripcion": "Compromisos de la mesa comunal y fechas de las próximas capacitaciones.", "adjunto": null },
+    { "id": 12, "titulo": "Permiso administrativo de media jornada para docente", "tipoId": "permiso-administrativo", "fecha": "2026-10-13", "referencia": "PER-2026-047", "descripcion": "Solicitud de permiso por la tarde. Indica el reemplazo acordado para el curso.", "adjunto": null },
+    { "id": 13, "titulo": "Uso de la sala de computación", "tipoId": "memo", "fecha": "2026-10-19", "referencia": "MEMO-2026-029", "descripcion": "Recuerda el horario de reserva de la sala y el cuidado de los equipos.", "adjunto": null },
+    { "id": 14, "titulo": "Solicitud de transporte para salida pedagógica", "tipoId": "oficio", "fecha": "2026-10-26", "referencia": "OF-2026-021", "descripcion": "Pide al municipio un bus para la salida pedagógica de 6.º básico.", "adjunto": { "nombre": "of-2026-021.docx", "tipo": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "tamano": 48200 } },
+    { "id": 15, "titulo": "Citación a reunión extraordinaria de 1.º básico", "tipoId": "citacion-apoderados", "fecha": "2026-11-03", "referencia": "CIT-2026-041", "descripcion": "Convoca a los apoderados para coordinar el plan de apoyo a la lectura.", "adjunto": null },
+    { "id": 16, "titulo": "Acuerdos de la reunión de apoderados de prekínder", "tipoId": "acuerdo-apoderados", "fecha": "2026-11-10", "referencia": "ACU-2026-014", "descripcion": "Registra los acuerdos sobre la ceremonia de cierre y los materiales para 2027.", "adjunto": null },
+    { "id": 17, "titulo": "Acta de coordinación comunal de matrícula 2027", "tipoId": "reunion-comunal", "fecha": "2026-11-17", "referencia": "RC-2026-010", "descripcion": "Fechas del proceso de matrícula y responsabilidades de cada establecimiento.", "adjunto": null },
+    { "id": 18, "titulo": "Permiso administrativo de 2 días para auxiliar", "tipoId": "permiso-administrativo", "fecha": "2026-11-24", "referencia": "PER-2026-052", "descripcion": "Solicitud de permiso por 2 días. Estado: pendiente de respuesta de la dirección.", "adjunto": null }
+  ]
+}
