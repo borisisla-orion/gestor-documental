@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { eliminarDocumento, listarDocumentos, listarTipos } from '../api/documentos.js'
 import BarraFiltros from '../componentes/BarraFiltros.jsx'
@@ -10,8 +10,10 @@ import Paginacion from '../componentes/Paginacion.jsx'
 import TituloPagina from '../componentes/TituloPagina.jsx'
 import { useAvisos } from '../contexto/ContextoAvisos.jsx'
 import { usePeticion } from '../hooks/usePeticion.js'
+import { useRetardo } from '../hooks/useRetardo.js'
 
 const POR_PAGINA = 8
+const PAUSA_BUSQUEDA_MS = 350
 const SIN_TIPOS = []
 
 function textoResumen(total, hayFiltros) {
@@ -45,6 +47,23 @@ export default function PaginaDocumentos() {
       if (clave !== 'pagina') siguientes.delete('pagina')
       return siguientes
     }, { replace: clave === 'q' })
+  }
+
+  // El buscador escribe en estado local. A la URL (y a la API) llega solo cuando la persona deja de teclear.
+  const [texto, setTexto] = useState(q)
+  const textoEnPausa = useRetardo(texto, PAUSA_BUSQUEDA_MS).trim()
+
+  useEffect(() => {
+    if (textoEnPausa !== q) cambiarParametro('q', textoEnPausa)
+  }, [textoEnPausa])
+
+  useEffect(() => {
+    setTexto((actual) => (actual.trim() === q ? actual : q))
+  }, [q])
+
+  const limpiarFiltros = () => {
+    setTexto('')
+    setParametros({}, { replace: true })
   }
 
   const confirmarEliminacion = async () => {
@@ -81,15 +100,15 @@ export default function PaginaDocumentos() {
       </div>
 
       <BarraFiltros
-        texto={q}
+        texto={texto}
         tipo={tipo}
         orden={orden}
         tipos={tipos.datos ?? SIN_TIPOS}
         hayFiltros={hayFiltros}
-        alCambiarTexto={(valor) => cambiarParametro('q', valor)}
+        alCambiarTexto={setTexto}
         alCambiarTipo={(valor) => cambiarParametro('tipo', valor)}
         alCambiarOrden={(valor) => cambiarParametro('orden', valor === 'fecha_desc' ? '' : valor)}
-        alLimpiar={() => setParametros({}, { replace: true })}
+        alLimpiar={limpiarFiltros}
       />
 
       <p className="resumen" role="status" tabIndex={-1} ref={resumen}>
@@ -107,7 +126,7 @@ export default function PaginaDocumentos() {
       {lista.datos && total === 0 && (
         hayFiltros ? (
           <MensajeEstado tipo="vacio" titulo="Ningún documento coincide con la búsqueda" detalle="Prueba con otra palabra o quita el filtro de tipo.">
-            <button type="button" className="boton boton--secundario" onClick={() => setParametros({}, { replace: true })}>Limpiar filtros</button>
+            <button type="button" className="boton boton--secundario" onClick={limpiarFiltros}>Limpiar filtros</button>
           </MensajeEstado>
         ) : (
           <MensajeEstado tipo="vacio" titulo="Aún no hay documentos" detalle="Registra el primero para empezar a ordenar la documentación.">
